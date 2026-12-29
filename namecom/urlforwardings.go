@@ -9,7 +9,7 @@ import (
 
 var _ = bytes.MinRead
 
-// ListURLForwardings returns a pagenated list of URL forwarding entries for a domain.
+// ListURLForwardings returns a paginated list of URL forwarding entries for a domain.
 func (n *NameCom) ListURLForwardings(request *ListURLForwardingsRequest) (*ListURLForwardingsResponse, error) {
 	endpoint := fmt.Sprintf("/v4/domains/%s/url/forwarding", request.DomainName)
 
@@ -36,7 +36,7 @@ func (n *NameCom) ListURLForwardings(request *ListURLForwardingsRequest) (*ListU
 	return resp, nil
 }
 
-// GetURLForwarding returns an URL forwarding entry.
+// GetURLForwarding returns a URL forwarding entry.
 func (n *NameCom) GetURLForwarding(request *GetURLForwardingRequest) (*URLForwarding, error) {
 	endpoint := fmt.Sprintf("/v4/domains/%s/url/forwarding/%s", request.DomainName, request.Host)
 
@@ -57,7 +57,7 @@ func (n *NameCom) GetURLForwarding(request *GetURLForwardingRequest) (*URLForwar
 	return resp, nil
 }
 
-// CreateURLForwarding creates an URL forwarding entry. If this is the first URL forwarding entry, it may modify the A records for the domain accordingly.
+// CreateURLForwarding creates a URL forwarding entry. If this is the first URL forwarding entry, it may modify the A records for the domain accordingly.
 func (n *NameCom) CreateURLForwarding(request *URLForwarding) (*URLForwarding, error) {
 	endpoint := fmt.Sprintf("/v4/domains/%s/url/forwarding", request.DomainName)
 

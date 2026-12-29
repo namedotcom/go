@@ -107,7 +107,7 @@ func (n *NameCom) UpdateVanityNameserver(request *VanityNameserver) (*VanityName
 	return resp, nil
 }
 
-// DeleteVanityNameserver unregisteres the nameserver at the registry. This might fail if the registry believes the nameserver is in use.
+// DeleteVanityNameserver unregisters the nameserver at the registry. This might fail if the registry believes the nameserver is in use.
 func (n *NameCom) DeleteVanityNameserver(request *DeleteVanityNameserverRequest) (*EmptyResponse, error) {
 	endpoint := fmt.Sprintf("/v4/domains/%s/vanity_nameservers/%s", request.DomainName, request.Hostname)
 

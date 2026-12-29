@@ -50,7 +50,7 @@ func New(user, token string) *NameCom {
 	}
 }
 
-// Test creates a new NameCom client using the test environment server enpoint.
+// Test creates a new NameCom client using the test environment server endpoint.
 func Test(user, token string) *NameCom {
 	return &NameCom{
 		Server: "https://api.dev.name.com",
@@ -62,7 +62,7 @@ func Test(user, token string) *NameCom {
 	}
 }
 
-// Test creates a new NameCom client using the test environment server enpoint.
+// Mock creates a new NameCom client using the given server endpoint.
 func Mock(user, token string, server string) *NameCom {
 	return &NameCom{
 		Server: server,
@@ -170,7 +170,7 @@ type Contact struct {
 	State string `json:"state,omitempty"`
 	// Zip or Postal Code for the contact's address.
 	Zip string `json:"zip,omitempty"`
-	// Country code for the contact's address. Required to be a ISO 3166-1 alpha-2 code.
+	// Country code for the contact's address. Required to be an ISO 3166-1 alpha-2 code.
 	Country string `json:"country,omitempty"`
 	// Phone number of the contact. Should be specified in the following format: "+cc.llllllll" where cc is the country code and llllllll is the local number.
 	Phone string `json:"phone,omitempty"`
@@ -186,7 +186,7 @@ type Contacts struct {
 	Registrant *Contact `json:"registrant,omitempty"`
 	// Registrants often designate an administrative contact to manage their domain name(s). They primarily deal with business information such as the name on record, postal address, and contact information for the official registrant.
 	Admin *Contact `json:"admin,omitempty"`
-	// The technical contact manages and maintains a domain’s nameservers. If you’re working with a web designer or someone in a similar role, you many want to assign them as a technical contact.
+	// The technical contact manages and maintains a domain’s nameservers. If you’re working with a web designer or someone in a similar role, you may want to assign them as a technical contact.
 	Tech *Contact `json:"tech,omitempty"`
 	// The billing contact is the party responsible for paying bills for the account and taking care of renewals.
 	Billing *Contact `json:"billing,omitempty"`
@@ -217,7 +217,7 @@ type Domain struct {
 // SearchRequest is used to specify the search parameters.
 type SearchRequest struct {
 	// Timeout is a value in milliseconds on how long to perform the search for. Valid timeouts are between 500ms to 5,000ms. If not specified, timeout defaults to 1,000ms.
-	// Since some additional processing is performed on the results, a response may take longer then the timeout.
+	// Since some additional processing is performed on the results, a response may take longer than the timeout.
 	Timeout int32 `json:"timeout,omitempty"`
 	// Keyword is the search term to search for. It can be just a word, or a whole domain name.
 	Keyword string `json:"keyword,omitempty"`
@@ -251,7 +251,7 @@ type SearchResult struct {
 	PurchasePrice float64 `json:"purchasePrice,omitempty"`
 	// PurchaseType indicates what kind of purchase this result is for. It should be passed to the DomainCreate command.
 	PurchaseType string `json:"purchaseType,omitempty"`
-	// RenewalPrice is the annual renewal price for this domain as it may be different then the purchase_price.
+	// RenewalPrice is the annual renewal price for this domain as it may be different than the purchase_price.
 	RenewalPrice float64 `json:"renewalPrice,omitempty"`
 }
 
@@ -336,19 +336,19 @@ type RenewDomainResponse struct {
 	TotalPaid float64 `json:"totalPaid,omitempty"`
 }
 
-// AuthCodeRequest passes the domain name to the GetAuthCodeForDomain funtion.
+// AuthCodeRequest passes the domain name to the GetAuthCodeForDomain function.
 type AuthCodeRequest struct {
 	// DomainName is the domain name to retrieve the authorization code for.
 	DomainName string `json:"domainName,omitempty"`
 }
 
-// AuthCodeResponse returns the auth code from the GetAuthCodeForDomain funtion.
+// AuthCodeResponse returns the auth code from the GetAuthCodeForDomain function.
 type AuthCodeResponse struct {
 	// AuthCode is the authorization code needed to transfer a domain to another registrar. If you are storing auth codes, be sure to store them in a secure manner.
 	AuthCode string `json:"authCode,omitempty"`
 }
 
-// PricingRequest specifies the domain name to request data for in the GetDomain function.
+// PricingRequest specifies the domain name to request data for in the GetPricingForDomain function.
 type PricingRequest struct {
 	// DomainName is the domain to retrieve.
 	DomainName string `json:"domainName,omitempty"`
@@ -374,7 +374,7 @@ type PrivacyRequest struct {
 	DomainName string `json:"domainName,omitempty"`
 	// PurchasePrice is the amount you expect to pay.
 	PurchasePrice float64 `json:"purchasePrice,omitempty"`
-	// Years is the number of years you wish to purchase Whois Privacy for. Years defaults to 1 and cannot be more then the domain expiration date.
+	// Years is the number of years you wish to purchase Whois Privacy for. Years defaults to 1 and cannot be more than the domain expiration date.
 	Years int32 `json:"years,omitempty"`
 	// PromoCode is not yet implemented
 	PromoCode string `json:"promoCode,omitempty"`
@@ -390,11 +390,11 @@ type PrivacyResponse struct {
 	TotalPaid float64 `json:"totalPaid,omitempty"`
 }
 
-// SetNameserversRequest passes the list of nameservers to set for the SetNameserver function.
+// SetNameserversRequest passes the list of nameservers to set for the SetNameservers function.
 type SetNameserversRequest struct {
 	// DomainName is the domain name to set the nameservers for.
 	DomainName string `json:"domainName,omitempty"`
-	// Namesevers is a list of the nameservers to set. Nameservers should already be set up and hosting the zone properly as some registries will verify before allowing the change.
+	// Nameservers is a list of the nameservers to set. Nameservers should already be set up and hosting the zone properly as some registries will verify before allowing the change.
 	Nameservers []string `json:"nameservers,omitempty"`
 }
 
@@ -450,7 +450,7 @@ type Record struct {
 	DomainName string `json:"domainName,omitempty"`
 	// Host is the hostname relative to the zone: e.g. for a record for blog.example.org, domain would be "example.org" and host would be "blog".
 	// An apex record would be specified by either an empty host "" or "@".
-	// A SRV record would be specified by "_{service}._{protocal}.{host}": e.g. "_sip._tcp.phone" for _sip._tcp.phone.example.org.
+	// An SRV record would be specified by "_{service}._{protocol}.{host}": e.g. "_sip._tcp.phone" for _sip._tcp.phone.example.org.
 	Host string `json:"host,omitempty"`
 	// FQDN is the Fully Qualified Domain Name. It is the combination of the host and the domain name. It always ends in a ".". FQDN is ignored in CreateRecord, specify via the Host field instead.
 	Fqdn string `json:"fqdn,omitempty"`
@@ -599,7 +599,7 @@ type HelloRequest struct {
 
 // HelloResponse is the response from the HelloFunc command
 type HelloResponse struct {
-	// ServerName is an identfier for which server is being accessed.
+	// ServerName is an identifier for which server is being accessed.
 	ServerName string `json:"serverName,omitempty"`
 	// Motd is a message of the day. It might provide some useful information.
 	Motd string `json:"motd,omitempty"`
@@ -699,9 +699,9 @@ type GetOrderResponse struct {
 
 // Transfer contains the information related to a transfer of a domain name to Name.com.
 type Transfer struct {
-	// DomainName is the domain to be transfered to Name.com.
+	// DomainName is the domain to be transferred to Name.com.
 	DomainName string `json:"domainName,omitempty"`
-	// Email is the email address that the approval email was sent to. Not every TLD requries an approval email. This is usaully pulled from Whois.
+	// Email is the email address that the approval email was sent to. Not every TLD requires an approval email. This is usually pulled from Whois.
 	Email string `json:"email,omitempty"`
 	// Status is the current status of the transfer. Details about statuses can be found in the following Knowledge Base article: <https://www.name.com/support/articles/115012519688-transfer-status-faq>.
 	Status string `json:"status,omitempty"`
@@ -715,7 +715,7 @@ type ListTransfersRequest struct {
 	Page int32 `json:"page,omitempty"`
 }
 
-// ListTransfersResponse returns the list of pending transfers as well as the paginiation information if relevent.
+// ListTransfersResponse returns the list of pending transfers as well as the pagination information if relevant.
 type ListTransfersResponse struct {
 	// Transfers is a list of pending transfers
 	Transfers []*Transfer `json:"transfers,omitempty"`
@@ -772,9 +772,9 @@ type URLForwarding struct {
 	ForwardsTo string `json:"forwardsTo,omitempty"`
 	// Type is the type of forwarding. Valid types are: Masked - This retains the original domain in the address bar and will not reveal or display the actual destination URL. If you are forwarding knowledgebase.ninja to Name.com, the address bar will say knowledgebase.ninja. This is sometimes called iframe forwarding. And: Redirect - This does not retain the original domain in the address bar, so the user will see it change and realize they were forwarded from the URL they originally entered. If you are forwarding knowledgebase.ninja to Name.com, the address bar will say Name.com. This is also called 301 forwarding.
 	Type string `json:"type,omitempty"`
-	// Title is the title for the html page to use if the type is masked. Values are ignored for types other then "masked".
+	// Title is the title for the html page to use if the type is masked. Values are ignored for types other than "masked".
 	Title string `json:"title,omitempty"`
-	// Meta is the meta tags to add to the html page if the type is masked. ex: "<meta name='keywords' content='fish, denver, platte'>". Values are ignored for types other then "masked".
+	// Meta is the meta tags to add to the html page if the type is masked. ex: "<meta name='keywords' content='fish, denver, platte'>". Values are ignored for types other than "masked".
 	Meta string `json:"meta,omitempty"`
 }
 
@@ -808,7 +808,7 @@ type GetURLForwardingRequest struct {
 
 // DeleteURLForwardingRequest is the request for the DeleteURLForwarding function.
 type DeleteURLForwardingRequest struct {
-	// DomainName is the domain to delete the URL forwardind entry from.
+	// DomainName is the domain to delete the URL forwarding entry from.
 	DomainName string `json:"domainName,omitempty"`
 	// Host is the part of the domain name before the domain. i.e. www is the host for www.example.org.
 	Host string `json:"host,omitempty"`
@@ -846,7 +846,7 @@ type ListVanityNameserversResponse struct {
 
 // GetVanityNameserverRequest passes the hostname to get the details for.
 type GetVanityNameserverRequest struct {
-	// DomainName is the domain to for the vanity nameserver.
+	// DomainName is the domain for the vanity nameserver.
 	DomainName string `json:"domainName,omitempty"`
 	// Hostname is the hostname for the vanity nameserver.
 	Hostname string `json:"hostname,omitempty"`
