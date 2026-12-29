@@ -207,7 +207,7 @@ func (n *NameCom) RenewDomain(request *RenewDomainRequest) (*RenewDomainResponse
 	return resp, nil
 }
 
-// GetDomainPricing returns pricing of a taken or available domain.
+// GetPricingForDomain returns pricing of a taken or available domain.
 func (n *NameCom) GetPricingForDomain(request *PricingRequest) (*PricingResponse, error) {
 	endpoint := fmt.Sprintf("/v4/domains/%s:getPricing", request.DomainName)
 
@@ -252,7 +252,7 @@ func (n *NameCom) GetAuthCodeForDomain(request *AuthCodeRequest) (*AuthCodeRespo
 	return resp, nil
 }
 
-// PurchasePrivacy will add Whois Privacy protection to a domain or will an renew existing subscription.
+// PurchasePrivacy will add Whois Privacy protection to a domain or will renew an existing subscription.
 func (n *NameCom) PurchasePrivacy(request *PrivacyRequest) (*PrivacyResponse, error) {
 	endpoint := fmt.Sprintf("/v4/domains/%s:purchasePrivacy", request.DomainName)
 
